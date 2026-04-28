@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <meta name="referrer" content="no-referrer">
+  <title>Block Stack</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <h1>Block Stack</h1>
+      <p class="tagline">A tiny falling-block game with classic controls.</p>
+
+      <div class="panel">
+        <span class="label">Score</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="panel">
+        <span class="label">Lines</span>
+        <strong id="lines">0</strong>
+      </div>
+
+      <div class="panel">
+        <span class="label">Level</span>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="panel">
+        <span class="label">Difficulty</span>
+        <strong id="difficulty">Choose One</strong>
+      </div>
+
+      <div class="panel controls">
+        <span class="label">Controls</span>
+        <p>Left / Right: Move</p>
+        <p>Up: Rotate</p>
+        <p>Down: Soft Drop</p>
+        <p>Space: Hard Drop</p>
+      </div>
+
+      <button id="restart" type="button">Restart</button>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board-score">
+        <span class="board-score-label">Score</span>
+        <strong id="board-score">0</strong>
+      </div>
+      <canvas id="game" width="300" height="600" aria-label="Tetris style game board"></canvas>
+      <div id="overlay" class="overlay">
+        <div id="menu" class="overlay-card">
+          <p>Pick Difficulty</p>
+          <small>Choose how fast the blocks should fall.</small>
+          <div class="difficulty-buttons">
+            <button class="difficulty-button" data-difficulty="easy" type="button">
+              <span>Easy</span>
+              <small class="difficulty-score" data-score-for="easy">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="medium" type="button">
+              <span>Medium</span>
+              <small class="difficulty-score" data-score-for="medium">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="hard" type="button">
+              <span>Hard</span>
+              <small class="difficulty-score" data-score-for="hard">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="hardest" type="button">
+              <span>Hardest</span>
+              <small class="difficulty-score" data-score-for="hardest">High Score: 0</small>
+            </button>
+          </div>
+        </div>
+        <div id="game-over" class="overlay-card hidden">
+          <p>Game Over</p>
+          <small>Pick a difficulty to play again.</small>
+          <div class="difficulty-buttons">
+            <button class="difficulty-button" data-difficulty="easy" type="button">
+              <span>Easy</span>
+              <small class="difficulty-score" data-score-for="easy">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="medium" type="button">
+              <span>Medium</span>
+              <small class="difficulty-score" data-score-for="medium">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="hard" type="button">
+              <span>Hard</span>
+              <small class="difficulty-score" data-score-for="hard">High Score: 0</small>
+            </button>
+            <button class="difficulty-button" data-difficulty="hardest" type="button">
+              <span>Hardest</span>
+              <small class="difficulty-score" data-score-for="hardest">High Score: 0</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
